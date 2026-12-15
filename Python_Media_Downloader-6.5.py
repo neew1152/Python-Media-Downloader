@@ -446,7 +446,7 @@ class App(ctk.CTk):
         if not self._mkdir():
             return
         n = self._san(snap['name'], strip_ext=True)
-        out_name = f"{n}%(playlist_index&_{}|)s" if n else '%(title)s'
+        out_name = f'{n}%(playlist_index&_{{}}|)s' if n else '%(title)s'
         tmpl = os.path.join(self.dl, f'{out_name}.%(ext)s')
         cmd = [
             *self._yt_cmd(),
@@ -514,7 +514,7 @@ class App(ctk.CTk):
                 ]
             )
         else:
-            out_name = f"{n}%(playlist_index&_{}|)s" if n else '%(title)s'
+            out_name = f'{n}%(playlist_index&_{{}}|)s' if n else '%(title)s'
             self._run(
                 base
                 + [
